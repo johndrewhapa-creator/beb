@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthsarry</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f2f2f2;
+      padding: 40px;
+    }
+
+    /* NAVIGATION */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .nav-left {
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-right span {
+      margin-left: 20px;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .nav-right span:hover {
+      text-decoration: underline;
+    }
+
+    /* CONTENT */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 40px;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .image-box img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="nav-left" onclick="goHome()">Happy Valentines Day</div>
+
+    <div class="nav-right">
+      <span onclick="showMonth(2)">2nd</span>
+      <span onclick="showMonth(3)">3rd</span>
+      <span onclick="showMonth(4)">4th</span>
+      <span onclick="showMonth(5)">5th</span>
+      <span onclick="showMonth(6)">6th</span>
+      <span onclick="showMonth(7)">7th</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container">
+    <div>
+      <h1 id="title">1st Monthsarry</h1>
+      <p id="text">
+        This is your first monthsarry. You can replace this text with your real
+        memories, messages, or story together. Every click on the navigation
+        will only change this content without leaving the page.
+      </p>
+    </div>
+
+    <div class="image-box">
+      <img id="photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2" />
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      1: {
+        title: "1st Monthsarry",
+        text: "This is where everything started. Your first month full of love, excitement, and beautiful memories together.",
+        img: "1st.jpg"
+      },
+      2: {
+        title: "2nd Monthsarry",
+        text: "Second month stronger than ever. More laughs, more bonding, and more reasons to stay together.",
+        img: "2nd.jpg"
+      },
+      3: {
+        title: "3rd Monthsarry",
+        text: "Three months of love and still counting. Every day with you is my favorite day.",
+        img: "3rd.jpg"
+      },
+      4: {
+        title: "4th Monthsarry",
+        text: "Fourth month full of growth and understanding. Thank you for staying.",
+        img: "4th.jpg"
+      },
+      5: {
+        title: "5th Monthsarry",
+        text: "Halfway to a year. Our story keeps getting better and better.",
+        img: "5th.jpg"
+      },
+      6: {
+        title: "6th Monthsarry",
+        text: "Six months of choosing each other every single day. I love you more.",
+        img: "6th.jpg"
+      },
+      7: {
+        title: "7th Monthsarry",
+        text: "Seven months and still my favorite person. Forever to go.",
+        img: "7th.jpg"
+      }
+    };
+
+    function showMonth(month) {
+      document.getElementById("title").textContent = data[month].title;
+      document.getElementById("text").textContent = data[month].text;
+      document.getElementById("photo").src = data[month].img;
+    }
+
+    function goHome() {
+      showMonth(1);
+    }
+  </script>
+</body>
+</html>
